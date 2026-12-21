@@ -1,0 +1,6 @@
+.venv/
+data/
+__pycache__/
+.ipynb_checkpoints/
+results/evaluation/test_predictions.csv
+results/leakage/naive_test_predictions.csv
