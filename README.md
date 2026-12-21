@@ -54,3 +54,28 @@ py -3.13 -m venv .venv
 - `results/leakage/clean_vs_naive_metrics.csv` and `results/leakage/clean_vs_naive_summary.csv` compare the two pipelines.
 
 The reference clean run had zero matching test rows in training. HistGradientBoosting achieved a test PR-AUC of 0.999791. Task 6 deliberately fits preprocessing on all rows and retains duplicates. In that experiment, 58,883 of 424,612 test rows matched training features. Use the clean evaluation for the main results.
+
+Project Structure
+DLC_Assignment_1.ipynb — Main notebook containing Tasks 1–6.
+requirements.txt — Required Python libraries and versions.
+split_manifest.csv — Saved training, validation and test split assignments.
+results/ — Generated experiment results and visualizations.
+data/ — Local dataset directory, excluded from GitHub.
+
+Experimental Results
+Three models were evaluated on the cleaned CIC-IDS2017 dataset.
+
+| Model | PR-AUC | F1-Score | Recall |
+|---|---|---|---|
+| Logistic Regression | 0.976519 | 0.935050 | 0.937831 |
+| HistGradientBoosting | 0.999791 | 0.994974 | 0.993178 |
+| MLP | 0.999551 | 0.993506 | 0.992028 |
+
+HistGradientBoosting achieved the best overall performance.
+However, detecting Bot traffic remained challenging, with
+a recall of 52.38%.
+
+Data Leakage Experiment
+The naive pipeline contained 58,883 overlapping test samples
+(13.87%), while the clean pipeline had zero overlap between
+the training, validation and test sets.
